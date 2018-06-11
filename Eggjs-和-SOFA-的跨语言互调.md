@@ -3,7 +3,7 @@
 - [egg-sofa-rpc](https://github.com/eggjs/egg-sofa-rpc/pull/1) 插件
 - [egg-rpc-generator](https://github.com/eggjs/egg-rpc-generator) 工具
 
-本文的目的是期望通过 Step by Step 的形式来介绍 Eggjs 如何通过 RPC 和 SOFA（Java）应用进行互联互通的。其中涵盖了 RPC 的服务发现、接口定义、本地代理生成、服务端实现等各方面，是一个相对完整的 Nodejs RPC 解决方案。考虑到社区的接受度、多语言友好性等因素，接下来的示例采用 [protobuf](https://developers.google.com/protocol-buffers/) 作为 RPC 的序列化方式。
+本文期望通过 Step by Step 的形式来介绍 Eggjs 如何通过 RPC 和 SOFA（Java）应用进行互联互通的。其中涵盖了 RPC 的服务发现、接口定义、本地代理生成、服务端实现等各方面，是一个相对完整的 Nodejs RPC 解决方案。考虑到社区的接受度、多语言友好性等因素，接下来的示例采用 [protobuf](https://developers.google.com/protocol-buffers/) 作为 RPC 的序列化方式。
 
 ## 一、准备工作
 
