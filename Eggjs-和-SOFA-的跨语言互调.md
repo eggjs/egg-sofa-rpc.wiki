@@ -186,7 +186,7 @@ module.exports = {
   services: [{
     appName: 'sofarpc',
     api: {
-      ProtoService: 'com.alipay.sofa.rpc.test.ProtoService',
+      ProtoService: 'com.alipay.sofa.rpc.protobuf.ProtoService',
     },
   }],
 };
@@ -435,4 +435,4 @@ Sofa-Middleware-Log SLF4J : Actual binding is of type [ com.alipay.remoting Log4
 ## 示例仓库
 
 - [SOFA Java Demo](https://github.com/gxcsoccer/sofa-rpc-java-demo)
-- [Eggjs RPC Example]()
+- [Eggjs RPC Example](https://github.com/eggjs/examples/tree/master/sofa-rpc)
