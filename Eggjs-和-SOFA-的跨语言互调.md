@@ -4,7 +4,7 @@
 
 ## 准备工作
 
-**注意：** 本文以 macOS 为例子，其他操作系统的安装、使用方法请自行 google。
+**注意：** 本文以 macOS 为例，其他操作系统的安装、使用方法请自行 google。
 
 - 安装 `nodejs >= 8.0.0`
   - 下载安装包：https://nodejs.org/en/download/
@@ -330,9 +330,9 @@ exports.sofaRpc = {
 
 同样需要先定义接口，然后将 .proto 文件放到 `proto` 目录下，然后运行 `npm run rpc`，这些和上面作为调用者时都一样
 
-### 3、配置 RPC 的参数
+### 3、配置 RPC 服务端的参数
 
-通过 `config/config.{env}.js` 配置 RPC 服务的参数
+通过 `config/config.{env}.js` 配置 RPC 服务端的参数
 
 ```js
 // config/config.default.js
@@ -345,13 +345,14 @@ exports.sofaRpc = {
 };
 ```
 
+其中最主要的配置就是 namespace，其他配置都可以缺省：
+
 - `namespace`(必选): 接口的命名空间，所有的暴露的接口默认都在该命名空间下
 - `selfPublish`(可选): 是否每个 worker 进程独立暴露服务。nodejs 多进程模式下，如果多个进程共享一个端口，在 RPC 这种场景可能造成负载不均，所以 selfPublish 默认为 true，代表每个进程独立监听端口和发布服务
 - `port`(可选): 服务监听的端口（注意：在 selfPublish=true 时，监听的端口是基于这个配置生成的）
 - `maxIdleTime`(可选): 客户端连接如果在该配置时长内没有任何流量，则主动断开连接
 - `responseTimeout`(可选): 服务端建议的超时时长，具体的超时还是以客户端配置为准
 - `codecType`(可选): 推荐的序列化方式，默认为 protobuf
-
 
 ### 4、实现接口逻辑
 
@@ -368,13 +369,13 @@ exports.echoObj = async function(req) {
 };
 ```
 
-### 6、启动应用，发布服务
+### 5、启动应用，发布服务
 
 ```bash
 $ npm run dev
 ```
 
-### 7、Java 作为客户端调用服务
+### 6、Java 作为客户端调用服务
 
 Java 端调用代码可以直接运行 sofa-rpc 仓库中的 example 代码：https://github.com/alipay/sofa-rpc/blob/master/example/src/test/java/com/alipay/sofa/rpc/protobuf/ProtobufServiceClientMain.java
 
