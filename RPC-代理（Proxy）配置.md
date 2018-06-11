@@ -2,7 +2,7 @@
 
 在作为 RPC 的调用方时，我们需要对我们调用的服务做一些预先申明，然后生成一些本地代理代码，然后你就可以像调用一个本地方法一样调用一个远程接口了。
 
-在 eggjs 里面，我们约定这个客户端接口声明文件位于 `config/proxy.js`。
+在 eggjs 里面，我们约定这个客户端接口声明文件位于 `${app_root}/config/proxy.js`。
 
 ## 一个简单的配置
 
@@ -21,7 +21,7 @@ module.exports = {
 };
 ```
 
-配置好以后（确保已经将接口定义文件 *.proto 放置到了 `proto` 目录下），我们运行 [egg-rpc-generator](https://github.com/eggjs/egg-rpc-generator) 工具就可以生成服务的调用代理文件：`app/proxy/ProxyService.js`
+配置好以后（确保已经将接口定义文件 *.proto 放置到了 `proto` 目录下），我们运行 [egg-rpc-generator](https://github.com/eggjs/egg-rpc-generator) 工具就可以生成服务的调用代理文件：`${app_root}/app/proxy/ProxyService.js`
 
 ```bash
 $ egg-rpc-generator
@@ -62,7 +62,7 @@ module.exports = {
 - `errorAsNull` (可选)：是否将后台服务错误以 `null` 返回, 默认为 `false`，不处理，直接抛异常。该配置有两个层级，在根节点的是全局的，针对所有服务，下面的服务配置中可以覆盖全局配置
 - `responseTimeout` (可选)：服务的超时间隔，如果超过则会抛 `RpcSocketConnectTimeoutError` 异常。该配置也有三个层级，在根节点的是全局的，针对所有服务，下面的服务和方法配置中可以覆盖全局配置
 - `services`（必选）：RPC 依赖的服务列表，它是一个 Object 数组，每一个 item 代表一个服务提供者（应用）
-  - `appName`（必选）：RPC 服务提供者的应用名。这个为什么是必选参数，是为了方便我们在 `egg` 的配置文件 `config/config.{env}.js` 中，按照应用维度进行配置
+  - `appName`（必选）：RPC 服务提供者的应用名。这个为什么是必选参数，是为了方便我们在 `egg` 的配置文件 `${app_root}/config/config.{env}.js` 中，按照应用维度进行配置
     - app.config['${appName}.rpc.service.enable']：为 true 时开启此服务，默认为 true
     - app.config['${appName}.rpc.service.url']：直接配置 rpc 服务的地址（硬负载）。
     - app.config['${appName}.rpc.service.timeout']：服务请求的超时时间（服务级别的），单位为 ms，默认为 3000
@@ -102,10 +102,10 @@ module.exports = {
 };
 ```
 
-- `egg` 的配置文件 `config/config.{env}.js` 里 app.config['${appName}.rpc.service.timeout'] 优先级次之
+- `egg` 的配置文件 `config/config.{env}.js` 里 `app.config['${appName}.rpc.service.timeout']` 优先级次之
 
 ```js
-// config/config.{env}.js
+// ${app_root}/config/config.{env}.js
 exports['sofarpc.rpc.service.timeout'] = 6000; // sofarpc 这个应用的rpc超时时长为 6s，覆盖上面的配置 5s
 ```
 
