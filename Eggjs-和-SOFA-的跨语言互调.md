@@ -2,7 +2,7 @@
 
 考虑到社区的接受度、多语言友好性等因素，下面的示例采用 [protobuf](https://developers.google.com/protocol-buffers/) 作为 RPC 的序列化方式。
 
-## 准备工作
+## 一、准备工作
 
 **注意：** 本文以 macOS 为例，其他操作系统的安装、使用方法请自行 google。
 
@@ -29,7 +29,7 @@ Starting zookeeper ... STARTED
 $ npm i egg-init -g
 ```
 
-## 创建工程
+## 二、创建工程
 
 - 通过 `egg-init` 初始化项目脚手架，选择 simple 模板，接下来根据实际情况填写必要信息
 
@@ -90,7 +90,7 @@ exports.sofaRpc = {
 };
 ```
 
-## 定义接口
+## 三、定义接口
 
 protobuf 有自己的接口定义语言，详细可以参考[官方文档](https://developers.google.com/protocol-buffers/docs/proto3)。
 
@@ -124,7 +124,7 @@ enum Group {
 
 上面这个 ProtoService.proto 文件定义了一个服务：`com.alipay.sofa.rpc.protobuf.ProtoService`，它有一个叫 `echoObj` 的方法，入口参数类型是 `EchoRequest`，返回值类型是 `EchoResponse`。
 
-## 调用 Java 暴露的 RPC 服务
+## 四、调用 Java 暴露的 RPC 服务
 
 ### 1、启动 Java 服务端
 
@@ -307,7 +307,7 @@ $ npm run dev
 ![undefined](https://cdn.yuque.com/lark/0/2018/png/2054/1528491858385-dcd19aac-79a9-463e-b0c7-7f49780bee23.png) 
 
 
-## 暴露 RPC 服务给 Java 调用
+## 五、暴露 RPC 服务给 Java 调用
 
 这回换做 Nodejs 来暴露同样的服务，Java 端作为消费者
 
