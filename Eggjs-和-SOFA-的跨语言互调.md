@@ -316,7 +316,7 @@ $ npm run dev
 
 在浏览器中访问 `http://127.0.0.1:7001/`，得到下面的结果，说明成功了
 
-![image](https://user-images.githubusercontent.com/1207064/41226836-45c5909e-6da5-11e8-8762-113a0b8ab717.png)
+![image](https://cdn.yuque.com/yuque/0/2018/png/88025/1528795506314-d3a55667-ac30-443c-906f-642657abf289.png)
 
 
 ## 五、暴露 RPC 服务给 Java 调用
