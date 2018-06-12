@@ -1,6 +1,6 @@
 伴随 [SOFARPC](https://github.com/alipay/sofa-rpc) 的开源，我们也开源了 [sofa-bolt-node](https://github.com/alipay/sofa-bolt-node) 和 [sofa-rpc-node](https://github.com/alipay/sofa-rpc-node) 两个 Nodejs RPC 基础模块。但细心的用户可能注意了我们在文档里面写到并不希望大家直接使用它们，并预告会在 Eggjs 里提供 RPC 最佳实践。现在这个最佳实践来了，它就是：
 
-- [egg-sofa-rpc](https://github.com/eggjs/egg-sofa-rpc/pull/1) 插件
+- [egg-sofa-rpc](https://github.com/eggjs/egg-sofa-rpc) 插件
 - [egg-rpc-generator](https://github.com/eggjs/egg-rpc-generator) 工具
 
 本文通过 Step by Step 的形式介绍了 Eggjs 和 SOFA（Java）是如何进行互联互通的，涵盖了 RPC 的服务发现、接口定义、本地代理生成、服务端实现等各方面，期望展现给你一个相对完整的 Nodejs RPC 解决方案。考虑到社区的接受度、多语言友好性等因素，接下来的示例采用 [protobuf](https://developers.google.com/protocol-buffers/) 作为 RPC 的序列化方式。
